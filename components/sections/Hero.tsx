@@ -273,7 +273,7 @@ export default function Hero() {
         .scroll-label{font-size:0.75rem;font-weight:500;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase}
         .scroll-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,0.2);border-radius:999px;display:flex;justify-content:center;padding-top:6px}
         .scroll-wheel{width:3px;height:6px;background:rgba(255,255,255,0.4);border-radius:999px;animation:scrollWheel 1.8s ease-in-out infinite}
-        @media(max-width:900px){.hero__container{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.25rem;text-align:center;align-items:start}.hero__eyebrow,.hero__sub{margin:0 auto}.hero__ctas,.hero__trust{justify-content:center}.hero__right{order:-1}.mockup{max-width:380px}}
+        @media(max-width:900px){.hero__container{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.25rem;text-align:center;align-items:start}.hero__eyebrow,.hero__sub{margin:0 auto}.hero__ctas,.hero__trust{justify-content:center}.hero__right{order:1}.mockup{max-width:380px}}
         @media(max-width:480px){.hero__h1{font-size:2rem}.hero__ctas{flex-direction:column;align-items:stretch}.btn-hero-primary,.btn-hero-secondary{justify-content:center}}
       `}</style>
     </section>
