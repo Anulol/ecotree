@@ -202,7 +202,7 @@ export default function Hero() {
 
       <style>{`
         .hero{position:relative;min-height:100vh;background-color:var(--clr-dark-bg);display:flex;align-items:center;overflow:hidden;padding-top:80px}
-        .hero__forest{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+        .hero__forest{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;will-change:transform;transform:translateZ(0)}
         .hero__after{position:absolute;top:-10%;left:-5%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(151,188,98,0.07) 0%,transparent 65%);pointer-events:none;z-index:0}
         .hero__container{position:relative;z-index:1;max-width:var(--max-w);width:100%;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:calc(100vh - 80px)}
         .hero__left{display:flex;flex-direction:column;gap:1.5rem;animation:fadeUp 0.6s ease 0.1s both}
