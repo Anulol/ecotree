@@ -6,6 +6,7 @@ import DashboardPreview  from '@/components/sections/DashboardPreview'
 import HowItWorks        from '@/components/sections/HowItWorks'
 import ThreeVerticals    from '@/components/sections/ThreeVerticals'
 import AIVerification    from '@/components/sections/AIVerification'
+import OccasionGifting   from '@/components/sections/OccasionGifting'
 import CSRSection        from '@/components/sections/CSRSection'
 import FounderStory      from '@/components/sections/FounderStory'
 import Testimonials      from '@/components/sections/Testimonials'
@@ -22,6 +23,7 @@ export default function HomePage() {
         <HowItWorks />
         <ThreeVerticals />
         <AIVerification />
+        <OccasionGifting />
         <CSRSection />
         <FounderStory />
         <Testimonials />
