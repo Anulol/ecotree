@@ -52,13 +52,13 @@ export default function FinalCTA() {
         </div>
         <div className="s16__stats" id="s16-stats">
           {STATS.map((s, i) => (
-            <>
-              <div key={s.lbl} className="s16-stat">
+            <div key={s.lbl} className="s16-stat-group">
+              <div className="s16-stat">
                 <div className="s16-stat__val">{s.val}</div>
                 <div className="s16-stat__lbl">{s.lbl}</div>
               </div>
               {i < STATS.length - 1 && <div className="s16-sep" aria-hidden="true" />}
-            </>
+            </div>
           ))}
         </div>
         <p className="s16__note" id="s16-note">
@@ -90,6 +90,7 @@ export default function FinalCTA() {
         .s16-btn-partner:hover{background:rgba(212,168,83,0.1);border-color:var(--clr-gold);transform:translateY(-2px)}
         .s16__stats{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;padding-top:0.5rem;opacity:0;transform:translateY(10px)}
         .s16__stats.visible{animation:fadeUp 0.6s ease 0.42s forwards}
+        .s16-stat-group{display:flex;align-items:center;gap:2rem}
         .s16-stat{display:flex;flex-direction:column;align-items:center;gap:2px}
         .s16-stat__val{font-family:var(--font-display);font-size:1.125rem;font-weight:700;color:var(--clr-moss);line-height:1}
         .s16-stat__lbl{font-size:0.75rem;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:0.03em}

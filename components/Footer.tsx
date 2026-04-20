@@ -103,9 +103,9 @@ export default function Footer() {
             <p className="footer__copyright">© 2026 <strong>EcoTree.</strong> All rights reserved.</p>
             <ul className="footer__legal">
               <li><Link href="/privacy">Privacy Policy</Link></li>
-              <div className="footer__legal-sep" aria-hidden="true" />
+              <li className="footer__legal-sep" aria-hidden="true" />
               <li><Link href="/terms">Terms of Use</Link></li>
-              <div className="footer__legal-sep" aria-hidden="true" />
+              <li className="footer__legal-sep" aria-hidden="true" />
               <li><Link href="/refunds">Refund Policy</Link></li>
             </ul>
             <div className="footer__social" aria-label="Social media">
