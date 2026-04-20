@@ -65,6 +65,7 @@ export default function Navbar() {
           <div className="navbar__actions">
             <Link href="/donate"      className="btn-nav-plant">🌱 Plant a Tree</Link>
             <Link href="/csr-partner" className="btn-nav-csr">🤝 CSR Partner</Link>
+            <Link href="/login"        className="btn-nav-login">🔐 Login</Link>
           </div>
 
           {/* Hamburger */}
@@ -111,6 +112,7 @@ export default function Navbar() {
         <div className="navbar__mobile-actions">
           <Link href="/donate"      className="btn-mob-plant" onClick={() => setMenuOpen(false)}>🌱 Plant a Tree</Link>
           <Link href="/csr-partner" className="btn-mob-csr"   onClick={() => setMenuOpen(false)}>🤝 CSR Partner</Link>
+          <Link href="/login"       className="btn-mob-login" onClick={() => setMenuOpen(false)}>🔐 Login</Link>
         </div>
       </div>
 
@@ -146,6 +148,8 @@ export default function Navbar() {
         .btn-nav-plant:hover { background:var(--clr-primary-hover); transform:translateY(-1px); }
         .btn-nav-csr { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-body); font-size:0.9375rem; font-weight:600; color:var(--clr-gold); background:transparent; border:1.5px solid rgba(212,168,83,0.45); border-radius:999px; padding:0.5rem 1.1rem; cursor:pointer; text-decoration:none; transition:all 0.25s ease; white-space:nowrap; }
         .btn-nav-csr:hover { background:rgba(212,168,83,0.1); border-color:var(--clr-gold); }
+        .btn-nav-login { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-body); font-size:0.9375rem; font-weight:600; color:rgba(255,255,255,0.92); background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.5rem 1.1rem; cursor:pointer; text-decoration:none; transition:all 0.25s ease; white-space:nowrap; }
+        .btn-nav-login:hover { background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.32); color:#fff; }
         .navbar__hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:6px; cursor:pointer; margin-left:auto; transition:background 0.15s; }
         .navbar__hamburger span { display:block; width:18px; height:1.5px; background:rgba(255,255,255,0.85); border-radius:2px; transition:all 0.25s ease; transform-origin:center; }
         .navbar__hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
@@ -160,6 +164,8 @@ export default function Navbar() {
         .navbar__mobile-actions { display:flex; flex-direction:column; gap:0.75rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08); }
         .btn-mob-plant { width:100%; display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.875rem; background:var(--clr-primary); color:#fff; font-family:var(--font-body); font-size:1rem; font-weight:600; border:none; border-radius:12px; cursor:pointer; text-decoration:none; }
         .btn-mob-csr { width:100%; display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.875rem; background:transparent; color:var(--clr-gold); font-family:var(--font-body); font-size:1rem; font-weight:600; border:1.5px solid rgba(212,168,83,0.45); border-radius:12px; cursor:pointer; text-decoration:none; }
+        .btn-mob-login { width:100%; display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.875rem; background:rgba(255,255,255,0.08); color:#fff; font-family:var(--font-body); font-size:1rem; font-weight:600; border:1.5px solid rgba(255,255,255,0.22); border-radius:12px; cursor:pointer; text-decoration:none; }
+        .btn-mob-login:hover { background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.35); }
         @media (max-width: 820px) {
           .navbar__nav, .navbar__actions { display:none; }
           .navbar__hamburger { display:flex; }
