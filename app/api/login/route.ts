@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import type { RowDataPacket } from 'mysql2';
-import pool from '@/lib/mysql';
-import { getMysqlConnectionMessage } from '@/lib/mysql-error';
+import pool from '@/lib/postgres';
+import { getPostgresConnectionMessage } from '@/lib/postgres-error';
 
-type LoginUser = RowDataPacket & {
+type LoginUser = {
   id: number;
   email: string;
   name: string | null;
@@ -24,19 +23,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const [rows] = await pool.execute<LoginUser[]>(
-      'SELECT id, email, name, password_hash FROM users WHERE email = ? LIMIT 1',
+    const result = await pool.query<LoginUser>(
+      'SELECT id, email, name, password_hash FROM users WHERE email = $1 LIMIT 1',
       [email],
     );
 
-    if (rows.length === 0) {
+    if (result.rows.length === 0) {
       return NextResponse.json(
         { message: 'Invalid email or password.' },
         { status: 401 },
       );
     }
 
-    const user = rows[0];
+    const user = result.rows[0];
     const isPasswordValid = await bcrypt.compare(password, user.password_hash);
 
     if (!isPasswordValid) {
@@ -46,7 +45,7 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       message: 'Login successful.',
       user: {
         id: user.id,
@@ -54,9 +53,19 @@ export async function POST(req: Request) {
         name: user.name,
       },
     });
+
+    response.cookies.set('ecotree_session', String(user.id), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7,
+    });
+
+    return response;
   } catch (error) {
     console.error('Login error:', error);
-    const connectionMessage = getMysqlConnectionMessage(error);
+    const connectionMessage = getPostgresConnectionMessage(error);
     if (connectionMessage) {
       return NextResponse.json({ message: connectionMessage }, { status: 503 });
     }

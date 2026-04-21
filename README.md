@@ -1,20 +1,20 @@
 # ecotree-project
 ecotree project new
 
-## MySQL Login Setup
+## PostgreSQL Login Setup
 
 The project now includes:
 - `GET /login` page: [app/login/page.tsx](/c:/Users/HP/ecotree-project/app/login/page.tsx)
 - `POST /api/login` API: [app/api/login/route.ts](/c:/Users/HP/ecotree-project/app/api/login/route.ts)
-- MySQL pool helper: [lib/mysql.ts](/c:/Users/HP/ecotree-project/lib/mysql.ts)
+- PostgreSQL pool helper: [lib/postgres.ts](/c:/Users/HP/ecotree-project/lib/postgres.ts)
 
 Create the `users` table:
 
 ```sql
 CREATE TABLE users (
-  id INT PRIMARY KEY AUTO_INCREMENT,
-  name VARCHAR(120) NULL,
-  email VARCHAR(191) NOT NULL UNIQUE,
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(120),
+  email VARCHAR(191) UNIQUE NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -27,12 +27,8 @@ INSERT INTO users (name, email, password_hash)
 VALUES ('Demo User', 'demo@example.com', '$2a$10$exampleReplaceWithRealBcryptHash');
 ```
 
-Set MySQL env values in `.env`:
+Set PostgreSQL env value in `.env`:
 
 ```env
-MYSQL_HOST="localhost"
-MYSQL_PORT="3306"
-MYSQL_USER="root"
-MYSQL_PASSWORD=""
-MYSQL_DATABASE="ecotree"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/ecotree"
 ```

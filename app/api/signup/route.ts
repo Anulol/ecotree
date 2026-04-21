@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import type { ResultSetHeader, RowDataPacket } from 'mysql2';
-import pool from '@/lib/mysql';
-import { getMysqlConnectionMessage } from '@/lib/mysql-error';
+import pool from '@/lib/postgres';
+import { getPostgresConnectionMessage } from '@/lib/postgres-error';
 
-type ExistingUser = RowDataPacket & {
+type ExistingUser = {
   id: number;
 };
 
@@ -29,12 +28,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const [existingRows] = await pool.execute<ExistingUser[]>(
-      'SELECT id FROM users WHERE email = ? LIMIT 1',
+    const existingResult = await pool.query<ExistingUser>(
+      'SELECT id FROM users WHERE email = $1 LIMIT 1',
       [email],
     );
 
-    if (existingRows.length > 0) {
+    if (existingResult.rows.length > 0) {
       return NextResponse.json(
         { message: 'An account with this email already exists.' },
         { status: 409 },
@@ -43,8 +42,8 @@ export async function POST(req: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    const [result] = await pool.execute<ResultSetHeader>(
-      'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
+    const insertResult = await pool.query<{ id: number }>(
+      'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id',
       [name, email, passwordHash],
     );
 
@@ -52,7 +51,7 @@ export async function POST(req: Request) {
       {
         message: 'Signup successful.',
         user: {
-          id: result.insertId,
+          id: insertResult.rows[0].id,
           name,
           email,
         },
@@ -61,7 +60,7 @@ export async function POST(req: Request) {
     );
   } catch (error) {
     console.error('Signup error:', error);
-    const connectionMessage = getMysqlConnectionMessage(error);
+    const connectionMessage = getPostgresConnectionMessage(error);
     if (connectionMessage) {
       return NextResponse.json({ message: connectionMessage }, { status: 503 });
     }

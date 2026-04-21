@@ -1,12 +1,15 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 
 type AuthMode = 'login' | 'signup';
 
 export default function LoginPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [mode, setMode] = useState<AuthMode>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -48,7 +51,9 @@ export default function LoginPage() {
 
       setIsError(false);
       if (mode === 'login') {
-        setMessage(`Welcome${data?.user?.name ? `, ${data.user.name}` : ''}!`);
+        const nextPath = searchParams.get('next') || '/dashboard';
+        router.push(nextPath);
+        return;
       } else {
         setMessage('Account created. You can now log in.');
         setMode('login');
