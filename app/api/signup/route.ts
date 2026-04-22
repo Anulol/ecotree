@@ -7,12 +7,17 @@ type ExistingUser = {
   id: number;
 };
 
+type ColumnExistsRow = {
+  exists: boolean;
+};
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const name = String(body?.name || '').trim();
     const email = String(body?.email || '').trim().toLowerCase();
     const password = String(body?.password || '');
+    const accountType = 'general';
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -42,10 +47,27 @@ export async function POST(req: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    const insertResult = await pool.query<{ id: number }>(
-      'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id',
-      [name, email, passwordHash],
+    const accountTypeExistsResult = await pool.query<ColumnExistsRow>(
+      `SELECT EXISTS (
+         SELECT 1
+         FROM information_schema.columns
+         WHERE table_schema = 'public'
+           AND table_name = 'users'
+           AND column_name = 'account_type'
+       )`,
     );
+
+    const hasAccountTypeColumn = accountTypeExistsResult.rows[0]?.exists === true;
+
+    const insertResult = hasAccountTypeColumn
+      ? await pool.query<{ id: number }>(
+          'INSERT INTO users (name, email, password_hash, account_type) VALUES ($1, $2, $3, $4) RETURNING id',
+          [name, email, passwordHash, accountType],
+        )
+      : await pool.query<{ id: number }>(
+          'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id',
+          [name, email, passwordHash],
+        );
 
     return NextResponse.json(
       {
@@ -54,6 +76,7 @@ export async function POST(req: Request) {
           id: insertResult.rows[0].id,
           name,
           email,
+          accountType,
         },
       },
       { status: 201 },

@@ -51,7 +51,11 @@ export default function LoginPage() {
 
       setIsError(false);
       if (mode === 'login') {
-        const nextPath = searchParams.get('next') || '/dashboard';
+        const userAccountType =
+          data?.user?.accountType === 'donor' ? 'donor' : 'general';
+        const nextPath =
+          searchParams.get('next') ||
+          (userAccountType === 'donor' ? '/dashboard/donor' : '/dashboard');
         router.push(nextPath);
         return;
       } else {

@@ -45,16 +45,29 @@ export async function POST(req: Request) {
       );
     }
 
+    const accountType =
+      user.email.toLowerCase() === 'anushaanu77342@gmail.com'
+        ? 'donor'
+        : 'general';
+
     const response = NextResponse.json({
       message: 'Login successful.',
       user: {
         id: user.id,
         email: user.email,
         name: user.name,
+        accountType,
       },
     });
 
     response.cookies.set('ecotree_session', String(user.id), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    response.cookies.set('ecotree_account_type', accountType, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',

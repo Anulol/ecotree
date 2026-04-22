@@ -3,7 +3,15 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Home, TreePine, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
+import {
+  Home,
+  TreePine,
+  ChevronLeft,
+  ChevronRight,
+  LogOut,
+  LogIn,
+  HandCoins,
+} from 'lucide-react';
 
 type MenuItem = {
   href: string;
@@ -12,17 +20,20 @@ type MenuItem = {
 };
 
 const menuItems: MenuItem[] = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/dashboard', label: 'Overview', icon: Home },
+  { href: '/dashboard', label: 'Live Dashboard', icon: Home },
   { href: '/dashboard/trees', label: 'Trees', icon: TreePine },
 ];
 
 export default function SideMenu({
   isOpen,
   setIsOpen,
+  accountType,
+  isAuthenticated,
 }: {
   isOpen: boolean;
   setIsOpen: (v: boolean) => void;
+  accountType: 'donor' | 'general';
+  isAuthenticated: boolean;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -33,10 +44,18 @@ export default function SideMenu({
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      router.push('/');
+      router.push('/dashboard');
       router.refresh();
     }
   };
+
+  const itemsToRender =
+    accountType === 'donor'
+      ? [
+          { href: '/dashboard/donor', label: 'Donor Dashboard', icon: HandCoins },
+          { href: '/dashboard/trees', label: 'My Trees', icon: TreePine },
+        ]
+      : menuItems;
 
   return (
     <motion.aside
@@ -63,7 +82,7 @@ export default function SideMenu({
 
       <nav className="mt-6 px-2">
         <ul className="space-y-2">
-          {menuItems.map((item) => {
+          {itemsToRender.map((item) => {
             const isActive = pathname === item.href;
             const Icon = item.icon;
 
@@ -101,25 +120,47 @@ export default function SideMenu({
               <p className="font-semibold text-white">EcoTree</p>
               <p className="text-gray-400">Track your impact</p>
             </div>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/10"
-            >
-              <LogOut size={16} />
-              Sign Out
-            </button>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/10"
+              >
+                <LogOut size={16} />
+                Sign Out
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/10"
+              >
+                Login
+              </Link>
+            )}
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="flex w-full justify-center rounded-lg border border-white/15 bg-white/5 py-2 text-white transition hover:bg-white/10"
-            aria-label="Sign out"
-            title="Sign out"
-          >
-            <LogOut size={16} />
-          </button>
+          <>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full justify-center rounded-lg border border-white/15 bg-white/5 py-2 text-white transition hover:bg-white/10"
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogOut size={16} />
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="flex w-full justify-center rounded-lg border border-white/15 bg-white/5 py-2 text-white transition hover:bg-white/10"
+                aria-label="Login"
+                title="Login"
+              >
+                <LogIn size={16} />
+              </Link>
+            )}
+          </>
         )}
       </div>
     </motion.aside>

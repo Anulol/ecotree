@@ -1,27 +1,21 @@
-'use client';
-
-import { useState } from 'react';
-import SideMenu from '@/components/SideMenu';
+import { cookies } from 'next/headers';
+import DashboardShell from '@/components/DashboardShell';
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isOpen, setIsOpen] = useState(true);
+  const session = cookies().get('ecotree_session')?.value;
+  const accountType = cookies().get('ecotree_account_type')?.value;
+  const isAuthenticated = Boolean(session);
 
   return (
-    <div className="min-h-screen bg-[var(--clr-dark-bg)]">
-      <SideMenu isOpen={isOpen} setIsOpen={setIsOpen} />
-
-      <main
-        className={`
-          transition-all duration-300
-          ${isOpen ? 'pl-64' : 'pl-16'}
-        `}
-      >
-        {children}
-      </main>
-    </div>
+    <DashboardShell
+      accountType={accountType === 'donor' ? 'donor' : 'general'}
+      isAuthenticated={isAuthenticated}
+    >
+      {children}
+    </DashboardShell>
   );
 }
